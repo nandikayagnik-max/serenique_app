@@ -10,6 +10,7 @@ import 'screens/email_verification_screen.dart';
 import 'screens/welcome_screen.dart';
 import 'screens/quiz_screen.dart';
 import 'screens/main_navigation_screen.dart';
+import 'screens/notification_settings_screen.dart';
 
 // --- THIS IS THE BACKGROUND TASK HANDLER ---
 // This function needs to be outside of any class
@@ -64,6 +65,7 @@ class MainApp extends StatelessWidget {
         '/welcome': (context) => const WelcomeScreen(),
         '/quiz': (context) => const QuizScreen(),
         '/dashboard': (context) => const MainNavigationScreen(),
+        '/notification-settings': (context) => const NotificationSettingsScreen(),
       },
     );
   }
