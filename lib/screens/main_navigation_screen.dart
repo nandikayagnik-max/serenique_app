@@ -33,12 +33,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>
   void initState() {
     super.initState();
     _pageController = PageController();
-    // When this screen loads, schedule the repeating background task
-    Workmanager().registerPeriodicTask(
-      "affirmation-task-id", // A unique name for the task
-      "showAffirmationNotification", // The name of the task defined in main.dart
-      frequency: Duration(minutes: 15), // Minimum is 15 minutes for Android
-    );
+    // Notification scheduling is now handled in the NotificationSettingsScreen
   }
 
   @override
