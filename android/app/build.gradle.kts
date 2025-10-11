@@ -22,7 +22,7 @@ android {
 
     defaultConfig {
         applicationId = "com.example.serenique"
-        minSdk = 21 // Workmanager requires at least SDK 21
+        minSdk = flutter.minSdkVersion // Workmanager requires at least SDK 21
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
@@ -37,7 +37,7 @@ android {
 
 dependencies {
     // Keep the desugaring dependency
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
 
 flutter {
