@@ -34,48 +34,49 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyCwiWgKcRhsFGvvn4IGxUBs7VFcJwTgTzw',
-    appId: '1:2957169306:web:87da992e2115a7cb6a0523',
-    messagingSenderId: '2957169306',
-    projectId: 'serenique-avni',
-    authDomain: 'serenique-avni.firebaseapp.com',
-    storageBucket: 'serenique-avni.firebasestorage.app',
-    measurementId: 'G-13TV3PG6ZK',
+    apiKey: 'AIzaSyBe6tv2DPi-w14PHOMh4dRp4HF6Rz7eFnc',
+    appId: '1:109376900105:web:2ace532eddc0a309bf7cd8',
+    messagingSenderId: '109376900105',
+    projectId: 'serenique-f58ce',
+    authDomain: 'serenique-f58ce.firebaseapp.com',
+    storageBucket: 'serenique-f58ce.firebasestorage.app',
+    measurementId: 'G-0JZCXB9LH7',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyDchZu7tmPPuzuXp5pCM8_q9Ho_Mvs9qx8',
-    appId: '1:2957169306:android:3f434ecf146b93c96a0523',
-    messagingSenderId: '2957169306',
-    projectId: 'serenique-avni',
-    storageBucket: 'serenique-avni.firebasestorage.app',
+    apiKey: 'AIzaSyD0qzU9QHgeHL7NscE8-752d9ANSAFvgJs',
+    appId: '1:109376900105:android:3883f605ce297ab3bf7cd8',
+    messagingSenderId: '109376900105',
+    projectId: 'serenique-f58ce',
+    storageBucket: 'serenique-f58ce.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyA3pXcuJo8aHkkxuhxCezgDRVHzIHcIJOo',
-    appId: '1:2957169306:ios:994466c04363f5376a0523',
-    messagingSenderId: '2957169306',
-    projectId: 'serenique-avni',
-    storageBucket: 'serenique-avni.firebasestorage.app',
+    apiKey: 'AIzaSyD04V85n_ex7fLFUsGtM5RkrFNxNTLZU40',
+    appId: '1:109376900105:ios:126fc8774f572b9bbf7cd8',
+    messagingSenderId: '109376900105',
+    projectId: 'serenique-f58ce',
+    storageBucket: 'serenique-f58ce.firebasestorage.app',
     iosBundleId: 'com.example.serenique',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyA3pXcuJo8aHkkxuhxCezgDRVHzIHcIJOo',
-    appId: '1:2957169306:ios:994466c04363f5376a0523',
-    messagingSenderId: '2957169306',
-    projectId: 'serenique-avni',
-    storageBucket: 'serenique-avni.firebasestorage.app',
+    apiKey: 'AIzaSyD04V85n_ex7fLFUsGtM5RkrFNxNTLZU40',
+    appId: '1:109376900105:ios:126fc8774f572b9bbf7cd8',
+    messagingSenderId: '109376900105',
+    projectId: 'serenique-f58ce',
+    storageBucket: 'serenique-f58ce.firebasestorage.app',
     iosBundleId: 'com.example.serenique',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyCwiWgKcRhsFGvvn4IGxUBs7VFcJwTgTzw',
-    appId: '1:2957169306:web:6e34e3cf84e47c396a0523',
-    messagingSenderId: '2957169306',
-    projectId: 'serenique-avni',
-    authDomain: 'serenique-avni.firebaseapp.com',
-    storageBucket: 'serenique-avni.firebasestorage.app',
-    measurementId: 'G-4HM63ZCJ0K',
+    apiKey: 'AIzaSyBe6tv2DPi-w14PHOMh4dRp4HF6Rz7eFnc',
+    appId: '1:109376900105:web:b2fba8a1d22b95eabf7cd8',
+    messagingSenderId: '109376900105',
+    projectId: 'serenique-f58ce',
+    authDomain: 'serenique-f58ce.firebaseapp.com',
+    storageBucket: 'serenique-f58ce.firebasestorage.app',
+    measurementId: 'G-P29YP3D0J7',
   );
+
 }

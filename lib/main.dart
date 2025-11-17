@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:workmanager/workmanager.dart'; // Import workmanager
-import 'package:serenique/services/notification_service.dart'; // Import our service
+import 'package:serene_app/services/notification_service.dart'; // Import our service
 import 'firebase_options.dart';
 import 'widgets/auth_wrapper.dart';
 import 'utils/app_colors.dart';

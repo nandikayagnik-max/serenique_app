@@ -17,6 +17,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
   final AuthService _authService = AuthService();
   User? user;
 
+  // Blue accents consistent with Home
+  static const Color _bg = Color(0xFFFDFDFD);
+  static const Color _accentBg = Color(0xFFE3F2FD);
+  static const Color _accent = Color(0xFF1565C0);
+
   @override
   void initState() {
     super.initState();
@@ -46,7 +51,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.lightBeige,
+      backgroundColor: _bg,
       body: SafeArea(
         child: CustomScrollView(
           physics: const BouncingScrollPhysics(),
@@ -63,11 +68,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         Container(
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: AppColors.darkGreen.withOpacity(0.12),
+                            color: _accentBg,
                             borderRadius: BorderRadius.circular(16),
                             boxShadow: [
                               BoxShadow(
-                                color: AppColors.darkGreen.withOpacity(0.15),
+                                color: _accent.withOpacity(0.12),
                                 blurRadius: 8,
                                 offset: const Offset(0, 2),
                               ),
@@ -75,7 +80,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           ),
                           child: Icon(
                             Icons.person_rounded,
-                            color: AppColors.darkGreen,
+                            color: _accent,
                             size: 24,
                           ),
                         ),
@@ -85,7 +90,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           style: GoogleFonts.poppins(
                             fontSize: 24,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.darkGreen,
+                            color: Colors.black87,
                             letterSpacing: -0.5,
                           ),
                         ),
@@ -95,12 +100,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       icon: Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: AppColors.forestGreen.withOpacity(0.1),
+                          color: _accent.withOpacity(0.08),
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Icon(
                           Icons.logout_rounded,
-                          color: AppColors.forestGreen,
+                          color: _accent,
                           size: 20,
                         ),
                       ),
@@ -135,11 +140,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         width: 120,
                         height: 120,
                         decoration: BoxDecoration(
-                          color: AppColors.forestGreen.withOpacity(0.15),
+                          color: _accent.withOpacity(0.15),
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                              color: AppColors.forestGreen.withOpacity(0.3),
+                              color: _accent.withOpacity(0.22),
                               blurRadius: 20,
                               spreadRadius: 5,
                             ),
@@ -148,7 +153,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         child: Icon(
                           Icons.person_rounded,
                           size: 60,
-                          color: AppColors.forestGreen,
+                          color: _accent,
                         ),
                       ),
                     ),
@@ -163,7 +168,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         borderRadius: BorderRadius.circular(20),
                         boxShadow: [
                           BoxShadow(
-                            color: AppColors.darkGreen.withOpacity(0.08),
+                            color: Colors.black.withOpacity(0.04),
                             blurRadius: 20,
                             offset: const Offset(0, 4),
                           ),
@@ -176,7 +181,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             style: GoogleFonts.poppins(
                               fontSize: 24,
                               fontWeight: FontWeight.w700,
-                              color: AppColors.darkGreen,
+                              color: Colors.black87,
                               letterSpacing: -0.3,
                             ),
                           ),
@@ -187,7 +192,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               vertical: 8,
                             ),
                             decoration: BoxDecoration(
-                              color: AppColors.sageGreen.withOpacity(0.15),
+                              color: _accent.withOpacity(0.12),
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Row(
@@ -196,7 +201,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 Icon(
                                   Icons.email_rounded,
                                   size: 16,
-                                  color: AppColors.forestGreen,
+                                  color: _accent,
                                 ),
                                 const SizedBox(width: 8),
                                 Flexible(
@@ -205,7 +210,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     style: GoogleFonts.poppins(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w500,
-                                      color: AppColors.darkGreen,
+                                      color: Colors.black87,
                                     ),
                                     overflow: TextOverflow.ellipsis,
                                   ),
@@ -224,15 +229,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       width: double.infinity,
                       padding: const EdgeInsets.all(32),
                       decoration: BoxDecoration(
-                        color: AppColors.forestGreen.withOpacity(0.08),
+                        color: _accent.withOpacity(0.08),
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
-                          color: AppColors.sageGreen.withOpacity(0.3),
+                          color: _accent.withOpacity(0.12),
                           width: 1,
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: AppColors.forestGreen.withOpacity(0.1),
+                            color: _accent.withOpacity(0.08),
                             blurRadius: 10,
                             offset: const Offset(0, 4),
                           ),
@@ -243,7 +248,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           Icon(
                             Icons.auto_graph_rounded,
                             size: 48,
-                            color: AppColors.forestGreen,
+                            color: _accent,
                           ),
                           const SizedBox(height: 16),
                           Text(
@@ -251,7 +256,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             style: GoogleFonts.poppins(
                               fontSize: 18,
                               fontWeight: FontWeight.w600,
-                              color: AppColors.darkGreen,
+                              color: Colors.black87,
                             ),
                           ),
                           const SizedBox(height: 8),
@@ -261,7 +266,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             style: GoogleFonts.poppins(
                               fontSize: 14,
                               fontWeight: FontWeight.w400,
-                              color: AppColors.forestGreen,
+                              color: _accent.withOpacity(0.95),
                               height: 1.5,
                             ),
                           ),
@@ -272,7 +277,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               vertical: 8,
                             ),
                             decoration: BoxDecoration(
-                              color: AppColors.sageGreen.withOpacity(0.2),
+                              color: _accent.withOpacity(0.12),
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Text(
@@ -280,7 +285,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               style: GoogleFonts.poppins(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
-                                color: AppColors.forestGreen,
+                                color: _accent,
                               ),
                             ),
                           ),
@@ -308,7 +313,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           borderRadius: BorderRadius.circular(16),
                           boxShadow: [
                             BoxShadow(
-                              color: AppColors.darkGreen.withOpacity(0.1),
+                              color: Colors.black.withOpacity(0.04),
                               blurRadius: 10,
                               offset: const Offset(0, 4),
                             ),
@@ -320,12 +325,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               width: 50,
                               height: 50,
                               decoration: BoxDecoration(
-                                color: AppColors.darkGreen.withOpacity(0.1),
+                                color: _accent.withOpacity(0.10),
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Icon(
                                 Icons.notifications_active_rounded,
-                                color: AppColors.darkGreen,
+                                color: _accent,
                                 size: 24,
                               ),
                             ),
@@ -339,7 +344,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     style: GoogleFonts.poppins(
                                       fontSize: 16,
                                       fontWeight: FontWeight.w600,
-                                      color: AppColors.darkGreen,
+                                      color: Colors.black87,
                                     ),
                                   ),
                                   const SizedBox(height: 4),
@@ -348,7 +353,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     style: GoogleFonts.poppins(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w400,
-                                      color: AppColors.forestGreen,
+                                      color: _accent.withOpacity(0.95),
                                     ),
                                   ),
                                 ],
@@ -356,7 +361,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                             Icon(
                               Icons.arrow_forward_ios_rounded,
-                              color: AppColors.forestGreen,
+                              color: _accent,
                               size: 16,
                             ),
                           ],

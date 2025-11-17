@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:serenique/screens/sign_in_screen.dart';
+import 'package:serene_app/screens/sign_in_screen.dart';
 import '../services/auth_service.dart';
-import '../utils/app_colors.dart';
+import '../utils/app_colors.dart'; // Assuming you have this, otherwise remove and use Colors.teal
 import 'email_verification_loading_screen.dart';
 
 class SignUpScreen extends StatefulWidget {
@@ -33,17 +33,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
   bool _isConfirmPasswordVisible = false;
   bool _isLoading = false;
 
-  final List<String> _genders = [
-    'Male',
-    'Female',
-    'Other',
-    'Prefer not to say',
-  ];
-  final List<String> _professions = [
-    'Student',
-    'Working Professional',
-    'Other',
-  ];
+  final List<String> _genders = ['Male', 'Female', 'Other', 'Prefer not to say'];
+  final List<String> _professions = ['Student', 'Working Professional', 'Other'];
 
   @override
   void dispose() {
@@ -58,7 +49,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
   void _nextStep() {
     if (_currentStep == 0) {
-      // Validate personal details
       if (_nameController.text.trim().isEmpty) {
         _showMessage('Please enter your name');
         return;
@@ -81,43 +71,27 @@ class _SignUpScreenState extends State<SignUpScreen> {
         return;
       }
 
-      setState(() {
-        _currentStep = 1;
-      });
-      _pageController.animateToPage(
-        1,
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
-      );
+      setState(() => _currentStep = 1);
+      _pageController.animateToPage(1, duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
     }
   }
 
   void _previousStep() {
     if (_currentStep == 1) {
-      setState(() {
-        _currentStep = 0;
-      });
-      _pageController.animateToPage(
-        0,
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
-      );
+      setState(() => _currentStep = 0);
+      _pageController.animateToPage(0, duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
     }
   }
 
   Future<void> _handleSignUp() async {
-    if (!_formKey.currentState!.validate()) {
-      return;
-    }
+    if (!_formKey.currentState!.validate()) return;
 
     if (!_acceptedTerms) {
       _showMessage('Please accept the terms and conditions');
       return;
     }
 
-    setState(() {
-      _isLoading = true;
-    });
+    setState(() => _isLoading = true);
 
     try {
       final result = await _authService.registerWithEmailAndPassword(
@@ -132,9 +106,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
       if (result['success']) {
         if (mounted) {
           Navigator.of(context).pushReplacement(
-            MaterialPageRoute(
-              builder: (context) => const EmailVerificationLoadingScreen(),
-            ),
+            MaterialPageRoute(builder: (context) => const EmailVerificationLoadingScreen()),
           );
         }
       } else {
@@ -143,11 +115,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
     } catch (e) {
       _showMessage('An error occurred. Please try again.');
     } finally {
-      if (mounted) {
-        setState(() {
-          _isLoading = false;
-        });
-      }
+      if (mounted) setState(() => _isLoading = false);
     }
   }
 
@@ -155,7 +123,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: AppColors.deepGreen,
+        backgroundColor: Colors.teal,
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -164,41 +132,48 @@ class _SignUpScreenState extends State<SignUpScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.lightBeige,
+      // 1. Matches Home Screen Background
+      backgroundColor: const Color(0xFFFDFDFD),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: _currentStep == 1
             ? IconButton(
-                icon: Icon(Icons.arrow_back, color: AppColors.darkGreen),
+                icon: const Icon(Icons.arrow_back, color: Colors.black87),
                 onPressed: _previousStep,
               )
             : null,
       ),
       body: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-              child: Row(
-                children: [
-                  Expanded(child: _buildStepIndicator(0)),
-                  const SizedBox(width: 8),
-                  Expanded(child: _buildStepIndicator(1)),
-                ],
+        child: Form(
+          key: _formKey,
+          child: Column(
+            children: [
+              // Progress Bar
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+                child: Row(
+                  children: [
+                    Expanded(child: _buildStepIndicator(0)),
+                    const SizedBox(width: 8),
+                    Expanded(child: _buildStepIndicator(1)),
+                  ],
+                ),
               ),
-            ),
-            Expanded(
-              child: PageView(
-                controller: _pageController,
-                physics: const NeverScrollableScrollPhysics(),
-                children: [
-                  _buildPersonalDetailsStep(),
-                  _buildAccountDetailsStep(),
-                ],
+              
+              // Page Content
+              Expanded(
+                child: PageView(
+                  controller: _pageController,
+                  physics: const NeverScrollableScrollPhysics(),
+                  children: [
+                    _buildPersonalDetailsStep(),
+                    _buildAccountDetailsStep(),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -208,524 +183,289 @@ class _SignUpScreenState extends State<SignUpScreen> {
     final isActive = step <= _currentStep;
     return AnimatedContainer(
       duration: const Duration(milliseconds: 300),
-      height: 4,
+      height: 6,
       decoration: BoxDecoration(
-        color: isActive
-            ? AppColors.forestGreen
-            : AppColors.sageGreen.withOpacity(0.3),
-        borderRadius: BorderRadius.circular(2),
+        color: isActive ? Colors.teal : Colors.grey.shade300,
+        borderRadius: BorderRadius.circular(3),
       ),
     );
   }
 
+  // --- STEP 1: PERSONAL DETAILS ---
   Widget _buildPersonalDetailsStep() {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Personal Details',
-            style: GoogleFonts.poppins(
-              fontSize: 28,
-              fontWeight: FontWeight.bold,
-              color: AppColors.darkGreen,
-            ),
+          // Header
+          Center(
+             child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(color: Colors.teal.withOpacity(0.1), shape: BoxShape.circle),
+                child: const Icon(Icons.person_outline, color: Colors.teal, size: 40),
+             ),
           ),
-          const SizedBox(height: 8),
-          Text(
-            'Tell us a bit about yourself',
-            style: GoogleFonts.poppins(
-              fontSize: 14,
-              color: AppColors.forestGreen,
-            ),
-          ),
+          const SizedBox(height: 24),
+          Text('Tell us about you', style: GoogleFonts.poppins(fontSize: 26, fontWeight: FontWeight.bold, color: Colors.black87)),
+          Text('We personalize your experience based on this.', style: GoogleFonts.poppins(fontSize: 15, color: Colors.grey[600])),
           const SizedBox(height: 32),
-          TextFormField(
-            controller: _nameController,
-            style: GoogleFonts.poppins(color: AppColors.darkGreen),
-            decoration: InputDecoration(
-              labelText: 'Full Name',
-              labelStyle: GoogleFonts.poppins(color: AppColors.forestGreen),
-              filled: true,
-              fillColor: Colors.white,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide.none,
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(
-                  color: AppColors.sageGreen.withOpacity(0.3),
-                ),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: AppColors.forestGreen, width: 2),
-              ),
-              prefixIcon: Icon(
-                Icons.person_outline,
-                color: AppColors.forestGreen,
-              ),
-            ),
-          ),
-          const SizedBox(height: 16),
-          TextFormField(
-            controller: _ageController,
-            keyboardType: TextInputType.number,
-            style: GoogleFonts.poppins(color: AppColors.darkGreen),
-            decoration: InputDecoration(
-              labelText: 'Age',
-              labelStyle: GoogleFonts.poppins(color: AppColors.forestGreen),
-              filled: true,
-              fillColor: Colors.white,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide.none,
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(
-                  color: AppColors.sageGreen.withOpacity(0.3),
-                ),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: AppColors.forestGreen, width: 2),
-              ),
-              prefixIcon: Icon(
-                Icons.cake_outlined,
-                color: AppColors.forestGreen,
-              ),
-            ),
-          ),
-          const SizedBox(height: 16),
-          DropdownButtonFormField<String>(
+
+          // Inputs
+          _buildLabel("Full Name"),
+          _buildInputCard(controller: _nameController, hintText: "Jane Doe", icon: Icons.badge_outlined),
+          
+          const SizedBox(height: 20),
+          _buildLabel("Age"),
+          _buildInputCard(controller: _ageController, hintText: "24", icon: Icons.cake_outlined, keyboardType: TextInputType.number),
+
+          const SizedBox(height: 20),
+          _buildLabel("Gender"),
+          _buildDropdownCard(
             value: _selectedGender,
-            style: GoogleFonts.poppins(color: AppColors.darkGreen),
-            decoration: InputDecoration(
-              labelText: 'Gender',
-              labelStyle: GoogleFonts.poppins(color: AppColors.forestGreen),
-              filled: true,
-              fillColor: Colors.white,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide.none,
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(
-                  color: AppColors.sageGreen.withOpacity(0.3),
-                ),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: AppColors.forestGreen, width: 2),
-              ),
-              prefixIcon: Icon(Icons.wc_outlined, color: AppColors.forestGreen),
-            ),
-            items: _genders.map((gender) {
-              return DropdownMenuItem(value: gender, child: Text(gender));
-            }).toList(),
-            onChanged: (value) {
-              setState(() {
-                _selectedGender = value;
-              });
-            },
+            hint: "Select Gender",
+            icon: Icons.wc,
+            items: _genders,
+            onChanged: (val) => setState(() => _selectedGender = val),
           ),
-          const SizedBox(height: 16),
-          DropdownButtonFormField<String>(
+
+          const SizedBox(height: 20),
+          _buildLabel("Profession"),
+          _buildDropdownCard(
             value: _selectedProfession,
-            style: GoogleFonts.poppins(color: AppColors.darkGreen),
-            decoration: InputDecoration(
-              labelText: 'Profession',
-              labelStyle: GoogleFonts.poppins(color: AppColors.forestGreen),
-              filled: true,
-              fillColor: Colors.white,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide.none,
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(
-                  color: AppColors.sageGreen.withOpacity(0.3),
-                ),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: AppColors.forestGreen, width: 2),
-              ),
-              prefixIcon: Icon(
-                Icons.work_outline,
-                color: AppColors.forestGreen,
-              ),
-            ),
-            items: _professions.map((profession) {
-              return DropdownMenuItem(
-                value: profession,
-                child: Text(profession),
-              );
-            }).toList(),
-            onChanged: (value) {
-              setState(() {
-                _selectedProfession = value;
-              });
-            },
+            hint: "Select Profession",
+            icon: Icons.work_outline,
+            items: _professions,
+            onChanged: (val) => setState(() => _selectedProfession = val),
           ),
-          const SizedBox(height: 32),
+
+          const SizedBox(height: 40),
+          
           SizedBox(
             width: double.infinity,
             height: 56,
-            child: FilledButton(
+            child: ElevatedButton(
               onPressed: _nextStep,
-              style: FilledButton.styleFrom(
-                backgroundColor: AppColors.forestGreen,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                elevation: 2,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.teal,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                elevation: 4,
+                shadowColor: Colors.teal.withOpacity(0.4),
               ),
-              child: Text(
-                'Next',
-                style: GoogleFonts.poppins(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.white,
-                ),
-              ),
+              child: Text('Next Step', style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w600, color: Colors.white)),
             ),
           ),
-          const SizedBox(height: 16),
-          Center(
-            child: TextButton(
-              onPressed: () {
-                Navigator.of(context).pushReplacement(
-                  MaterialPageRoute(builder: (context) => const SignInScreen()),
-                );
-              },
-              child: RichText(
-                text: TextSpan(
-                  text: 'Already have an account? ',
-                  style: GoogleFonts.poppins(
-                    color: AppColors.forestGreen,
-                    fontSize: 14,
-                  ),
-                  children: [
-                    TextSpan(
-                      text: 'Log In',
-                      style: GoogleFonts.poppins(
-                        color: AppColors.darkGreen,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
+          const SizedBox(height: 20),
+          _buildLoginLink(),
         ],
       ),
     );
   }
 
+  // --- STEP 2: ACCOUNT DETAILS ---
   Widget _buildAccountDetailsStep() {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
-      child: Form(
-        key: _formKey,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Account Details',
-              style: GoogleFonts.poppins(
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
-                color: AppColors.darkGreen,
-              ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+           // Header
+          Center(
+             child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(color: Colors.teal.withOpacity(0.1), shape: BoxShape.circle),
+                child: const Icon(Icons.lock_outline, color: Colors.teal, size: 40),
+             ),
+          ),
+          const SizedBox(height: 24),
+          Text('Secure your account', style: GoogleFonts.poppins(fontSize: 26, fontWeight: FontWeight.bold, color: Colors.black87)),
+          Text('Create your credentials below.', style: GoogleFonts.poppins(fontSize: 15, color: Colors.grey[600])),
+          const SizedBox(height: 32),
+
+          _buildLabel("Email"),
+          _buildInputCard(
+            controller: _emailController, 
+            hintText: "hello@example.com", 
+            icon: Icons.email_outlined,
+            validator: (value) {
+              if (value == null || value.trim().isEmpty) return 'Please enter your email';
+              if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value.trim())) return 'Please enter a valid email';
+              return null;
+            },
+          ),
+
+          const SizedBox(height: 20),
+          _buildLabel("Password"),
+          _buildInputCard(
+            controller: _passwordController, 
+            hintText: "••••••••", 
+            icon: Icons.lock_outline, 
+            isPassword: true,
+            showVisibilityIcon: true,
+            isPasswordVisible: _isPasswordVisible,
+            onVisibilityChanged: () => setState(() => _isPasswordVisible = !_isPasswordVisible),
+            validator: (val) => (val != null && val.length < 6) ? 'Min 6 characters' : null,
+          ),
+
+          const SizedBox(height: 20),
+          _buildLabel("Confirm Password"),
+          _buildInputCard(
+            controller: _confirmPasswordController, 
+            hintText: "••••••••", 
+            icon: Icons.lock_outline,
+            isPassword: true,
+            showVisibilityIcon: true,
+            isPasswordVisible: _isConfirmPasswordVisible,
+            onVisibilityChanged: () => setState(() => _isConfirmPasswordVisible = !_isConfirmPasswordVisible),
+            validator: (val) => (val != _passwordController.text) ? 'Passwords do not match' : null,
+          ),
+
+          const SizedBox(height: 24),
+          
+          // Terms Box
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: Colors.grey.shade200),
             ),
-            const SizedBox(height: 8),
-            Text(
-              'Create your secure account',
-              style: GoogleFonts.poppins(
-                fontSize: 14,
-                color: AppColors.forestGreen,
-              ),
-            ),
-            const SizedBox(height: 32),
-            TextFormField(
-              controller: _emailController,
-              keyboardType: TextInputType.emailAddress,
-              style: GoogleFonts.poppins(color: AppColors.darkGreen),
-              decoration: InputDecoration(
-                labelText: 'Email',
-                labelStyle: GoogleFonts.poppins(color: AppColors.forestGreen),
-                filled: true,
-                fillColor: Colors.white,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide.none,
+            child: Column(
+              children: [
+                Text(
+                  'By signing up, you agree to our Terms of Service and Privacy Policy.',
+                  style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey[600]),
                 ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(
-                    color: AppColors.sageGreen.withOpacity(0.3),
-                  ),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(
-                    color: AppColors.forestGreen,
-                    width: 2,
-                  ),
-                ),
-                prefixIcon: Icon(
-                  Icons.email_outlined,
-                  color: AppColors.forestGreen,
-                ),
-              ),
-              validator: (value) {
-                if (value == null || value.trim().isEmpty) {
-                  return 'Please enter your email';
-                }
-                if (!RegExp(
-                  r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
-                ).hasMatch(value.trim())) {
-                  return 'Please enter a valid email';
-                }
-                return null;
-              },
-            ),
-            const SizedBox(height: 16),
-            TextFormField(
-              controller: _passwordController,
-              obscureText: !_isPasswordVisible,
-              style: GoogleFonts.poppins(color: AppColors.darkGreen),
-              decoration: InputDecoration(
-                labelText: 'Password',
-                labelStyle: GoogleFonts.poppins(color: AppColors.forestGreen),
-                filled: true,
-                fillColor: Colors.white,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide.none,
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(
-                    color: AppColors.sageGreen.withOpacity(0.3),
-                  ),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(
-                    color: AppColors.forestGreen,
-                    width: 2,
-                  ),
-                ),
-                prefixIcon: Icon(
-                  Icons.lock_outline,
-                  color: AppColors.forestGreen,
-                ),
-                suffixIcon: IconButton(
-                  icon: Icon(
-                    _isPasswordVisible
-                        ? Icons.visibility_off
-                        : Icons.visibility,
-                    color: AppColors.forestGreen,
-                  ),
-                  onPressed: () {
-                    setState(() {
-                      _isPasswordVisible = !_isPasswordVisible;
-                    });
-                  },
-                ),
-              ),
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return 'Please enter a password';
-                }
-                if (value.length < 6) {
-                  return 'Password must be at least 6 characters';
-                }
-                return null;
-              },
-            ),
-            const SizedBox(height: 16),
-            TextFormField(
-              controller: _confirmPasswordController,
-              obscureText: !_isConfirmPasswordVisible,
-              style: GoogleFonts.poppins(color: AppColors.darkGreen),
-              decoration: InputDecoration(
-                labelText: 'Confirm Password',
-                labelStyle: GoogleFonts.poppins(color: AppColors.forestGreen),
-                filled: true,
-                fillColor: Colors.white,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide.none,
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(
-                    color: AppColors.sageGreen.withOpacity(0.3),
-                  ),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(
-                    color: AppColors.forestGreen,
-                    width: 2,
-                  ),
-                ),
-                prefixIcon: Icon(
-                  Icons.lock_outline,
-                  color: AppColors.forestGreen,
-                ),
-                suffixIcon: IconButton(
-                  icon: Icon(
-                    _isConfirmPasswordVisible
-                        ? Icons.visibility_off
-                        : Icons.visibility,
-                    color: AppColors.forestGreen,
-                  ),
-                  onPressed: () {
-                    setState(() {
-                      _isConfirmPasswordVisible = !_isConfirmPasswordVisible;
-                    });
-                  },
-                ),
-              ),
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return 'Please confirm your password';
-                }
-                if (value != _passwordController.text) {
-                  return 'Passwords do not match';
-                }
-                return null;
-              },
-            ),
-            const SizedBox(height: 24),
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppColors.sageGreen.withOpacity(0.3)),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Terms and Conditions',
-                    style: GoogleFonts.poppins(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.darkGreen,
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Checkbox(
+                      value: _acceptedTerms,
+                      activeColor: Colors.teal,
+                      onChanged: (val) => setState(() => _acceptedTerms = val ?? false),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'By creating an account, you agree to our Terms of Service and Privacy Policy. '
-                    'We respect your privacy and are committed to protecting your personal data. '
-                    'Your information will be used solely for providing mental wellness support and '
-                    'improving your experience with Serenique. You can delete your account and data '
-                    'at any time from the profile settings.',
-                    style: GoogleFonts.poppins(
-                      fontSize: 12,
-                      color: AppColors.forestGreen,
-                      height: 1.5,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Checkbox(
-                        value: _acceptedTerms,
-                        onChanged: (value) {
-                          setState(() {
-                            _acceptedTerms = value ?? false;
-                          });
-                        },
-                        activeColor: AppColors.forestGreen,
-                      ),
-                      Expanded(
-                        child: Text(
-                          'I accept the terms and conditions',
-                          style: GoogleFonts.poppins(
-                            fontSize: 14,
-                            color: AppColors.darkGreen,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 32),
-            SizedBox(
-              width: double.infinity,
-              height: 56,
-              child: FilledButton(
-                onPressed: _acceptedTerms && !_isLoading ? _handleSignUp : null,
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.forestGreen,
-                  disabledBackgroundColor: AppColors.sageGreen.withOpacity(0.5),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  elevation: 2,
+                    const Expanded(child: Text("I accept the terms", style: TextStyle(fontWeight: FontWeight.bold))),
+                  ],
                 ),
-                child: _isLoading
-                    ? const SizedBox(
-                        height: 24,
-                        width: 24,
-                        child: CircularProgressIndicator(
-                          color: Colors.white,
-                          strokeWidth: 2,
-                        ),
-                      )
-                    : Text(
-                        'Sign Up',
-                        style: GoogleFonts.poppins(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white,
-                        ),
-                      ),
-              ),
+              ],
             ),
-            const SizedBox(height: 16),
-            Center(
-              child: TextButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-                child: RichText(
-                  text: TextSpan(
-                    text: 'Already have an account? ',
-                    style: GoogleFonts.poppins(
-                      color: AppColors.forestGreen,
-                      fontSize: 14,
-                    ),
-                    children: [
-                      TextSpan(
-                        text: 'Log In',
-                        style: GoogleFonts.poppins(
-                          color: AppColors.darkGreen,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+          ),
+
+          const SizedBox(height: 32),
+          SizedBox(
+            width: double.infinity,
+            height: 56,
+            child: ElevatedButton(
+              onPressed: _isLoading ? null : _handleSignUp,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.teal,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                elevation: 4,
+                shadowColor: Colors.teal.withOpacity(0.4),
               ),
+              child: _isLoading 
+                ? const CircularProgressIndicator(color: Colors.white)
+                : Text('Create Account', style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w600, color: Colors.white)),
             ),
-          ],
+          ),
+          const SizedBox(height: 20),
+          _buildLoginLink(),
+        ],
+      ),
+    );
+  }
+
+  // --- HELPERS ---
+
+  Widget _buildLabel(String text) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8.0),
+      child: Text(text, style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 14, color: Colors.black87)),
+    );
+  }
+
+  Widget _buildLoginLink() {
+    return Center(
+      child: GestureDetector(
+        onTap: () => Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => const SignInScreen())),
+        child: RichText(
+          text: TextSpan(
+            text: 'Already have an account? ',
+            style: GoogleFonts.poppins(color: Colors.grey[600]),
+            children: [
+              TextSpan(text: 'Log In', style: GoogleFonts.poppins(color: Colors.teal, fontWeight: FontWeight.bold)),
+            ],
+          ),
         ),
+      ),
+    );
+  }
+
+  // Custom Text Input Card
+  Widget _buildInputCard({
+    required TextEditingController controller,
+    required String hintText,
+    required IconData icon,
+    TextInputType keyboardType = TextInputType.text,
+    bool isPassword = false,
+    bool showVisibilityIcon = false,
+    bool isPasswordVisible = false,
+    VoidCallback? onVisibilityChanged,
+    String? Function(String?)? validator,
+  }) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.grey.shade200),
+        boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.05), blurRadius: 10, offset: const Offset(0, 4))],
+      ),
+      child: TextFormField(
+        controller: controller,
+        obscureText: isPassword && !isPasswordVisible,
+        keyboardType: keyboardType,
+        style: GoogleFonts.poppins(color: Colors.black87),
+        validator: validator,
+        decoration: InputDecoration(
+          hintText: hintText,
+          hintStyle: GoogleFonts.poppins(color: Colors.grey[400]),
+          prefixIcon: Icon(icon, color: Colors.teal),
+          suffixIcon: showVisibilityIcon
+              ? IconButton(icon: Icon(isPasswordVisible ? Icons.visibility : Icons.visibility_off, color: Colors.grey), onPressed: onVisibilityChanged)
+              : null,
+          border: InputBorder.none,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        ),
+      ),
+    );
+  }
+
+  // Custom Dropdown Card
+  Widget _buildDropdownCard({
+    required String? value,
+    required String hint,
+    required IconData icon,
+    required List<String> items,
+    required Function(String?) onChanged,
+  }) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.grey.shade200),
+        boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.05), blurRadius: 10, offset: const Offset(0, 4))],
+      ),
+      child: DropdownButtonFormField<String>(
+        value: value,
+        icon: const Icon(Icons.keyboard_arrow_down, color: Colors.grey),
+        decoration: InputDecoration(
+          prefixIcon: Icon(icon, color: Colors.teal),
+          border: InputBorder.none,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        ),
+        hint: Text(hint, style: GoogleFonts.poppins(color: Colors.grey[400])),
+        items: items.map((item) => DropdownMenuItem(value: item, child: Text(item, style: GoogleFonts.poppins(color: Colors.black87)))).toList(),
+        onChanged: onChanged,
       ),
     );
   }

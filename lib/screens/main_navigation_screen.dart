@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:workmanager/workmanager.dart'; // Import workmanager
-import 'package:serenique/utils/app_colors.dart';
-import 'package:serenique/screens/dashboard_screen.dart';
-import 'package:serenique/screens/chat_screen.dart';
-import 'package:serenique/screens/journal_screen.dart';
-import 'package:serenique/screens/toolkit_screen.dart';
-import 'package:serenique/screens/profile_screen.dart';
+import 'package:serene_app/utils/app_colors.dart';
+
+import 'package:serene_app/screens/home_screen.dart';
+import 'package:serene_app/screens/toolkit_screen.dart';
+import 'package:serene_app/screens/profile_screen.dart';
 
 class MainNavigationScreen extends StatefulWidget {
-  
   const MainNavigationScreen({super.key});
 
   @override
@@ -21,19 +18,22 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>
   int _currentIndex = 0;
   late PageController _pageController;
 
+  // Only 3 screens as requested
   final List<Widget> _screens = [
-    const DashboardScreen(),
-    const ChatScreen(),
-    const JournalScreen(),
-    const ToolkitScreen(),
-    const ProfileScreen(),
+    const HomeScreen(), // index 0
+    const ToolkitScreen(), // index 1
+    const ProfileScreen(), // index 2
   ];
+
+  // Colors for selected state (light bluish)
+  static const Color _selectedBg = Color(0xFFE3F2FD); // very light blue
+  static const Color _selectedColor = Color(0xFF1565C0); // primary blue
+  static const double _iconSize = 26.0;
 
   @override
   void initState() {
     super.initState();
-    _pageController = PageController();
-    // Notification scheduling is now handled in the NotificationSettingsScreen
+    _pageController = PageController(initialPage: _currentIndex);
   }
 
   @override
@@ -65,6 +65,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>
         physics: const BouncingScrollPhysics(),
         children: _screens,
       ),
+
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           color: Colors.white,
@@ -74,45 +75,32 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>
           ),
           boxShadow: [
             BoxShadow(
-              color: AppColors.darkGreen.withOpacity(0.12),
-              blurRadius: 20,
-              offset: const Offset(0, -5),
+              color: AppColors.darkGreen.withOpacity(0.06),
+              blurRadius: 18,
+              offset: const Offset(0, -6),
             ),
           ],
         ),
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 12.0,
-              vertical: 12.0,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 _buildNavItem(
-                  icon: Icons.dashboard_rounded,
-                  label: 'Dashboard',
+                  icon: Icons.home_rounded,
+                  label: 'Home',
                   index: 0,
-                ),
-                _buildNavItem(
-                  icon: Icons.chat_bubble_rounded,
-                  label: 'Chat',
-                  index: 1,
-                ),
-                _buildNavItem(
-                  icon: Icons.book_rounded,
-                  label: 'Journal',
-                  index: 2,
                 ),
                 _buildNavItem(
                   icon: Icons.construction_rounded,
                   label: 'Toolkit',
-                  index: 3,
+                  index: 1,
                 ),
                 _buildNavItem(
                   icon: Icons.person_rounded,
-                  label: 'Journey',
-                  index: 4,
+                  label: 'Profile',
+                  index: 2,
                 ),
               ],
             ),
@@ -139,16 +127,14 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>
           vertical: 10.0,
         ),
         decoration: BoxDecoration(
-          color: isSelected
-              ? AppColors.forestGreen.withOpacity(0.12)
-              : Colors.transparent,
+          color: isSelected ? _selectedBg : Colors.transparent,
           borderRadius: BorderRadius.circular(16),
           boxShadow: isSelected
               ? [
                   BoxShadow(
-                    color: AppColors.forestGreen.withOpacity(0.2),
-                    blurRadius: 8,
-                    offset: const Offset(0, 2),
+                    color: _selectedColor.withOpacity(0.12),
+                    blurRadius: 12,
+                    offset: const Offset(0, 6),
                   ),
                 ]
               : null,
@@ -159,8 +145,8 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>
             TweenAnimationBuilder<double>(
               duration: const Duration(milliseconds: 250),
               tween: Tween<double>(
-                begin: isSelected ? 1.0 : 1.0,
-                end: isSelected ? 1.1 : 1.0,
+                begin: 1.0,
+                end: isSelected ? 1.08 : 1.0,
               ),
               curve: Curves.easeInOut,
               builder: (context, scale, child) {
@@ -168,10 +154,10 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>
                   scale: scale,
                   child: Icon(
                     icon,
+                    size: _iconSize,
                     color: isSelected
-                        ? AppColors.forestGreen
+                        ? _selectedColor
                         : AppColors.darkGreen.withOpacity(0.4),
-                    size: 26,
                   ),
                 );
               },
@@ -179,12 +165,11 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>
             const SizedBox(height: 6),
             AnimatedDefaultTextStyle(
               duration: const Duration(milliseconds: 250),
-              curve: Curves.easeInOut,
               style: GoogleFonts.poppins(
                 fontSize: isSelected ? 11.5 : 10.5,
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
                 color: isSelected
-                    ? AppColors.forestGreen
+                    ? _selectedColor
                     : AppColors.darkGreen.withOpacity(0.4),
                 letterSpacing: isSelected ? 0.3 : 0.0,
               ),
@@ -197,7 +182,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>
                 width: 4,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: AppColors.forestGreen,
+                  color: _selectedColor,
                   shape: BoxShape.circle,
                 ),
               ),

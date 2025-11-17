@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "2957169306",
-    "project_id": "serenique-avni",
-    "storage_bucket": "serenique-avni.firebasestorage.app"
+    "project_number": "109376900105",
+    "project_id": "serenique-f58ce",
+    "storage_bucket": "serenique-f58ce.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:2957169306:android:3f434ecf146b93c96a0523",
+        "mobilesdk_app_id": "1:109376900105:android:3883f605ce297ab3bf7cd8",
         "android_client_info": {
           "package_name": "com.example.serenique"
         }
@@ -15,7 +15,45 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDchZu7tmPPuzuXp5pCM8_q9Ho_Mvs9qx8"
+          "current_key": "AIzaSyD0qzU9QHgeHL7NscE8-752d9ANSAFvgJs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:109376900105:android:1967d07c626ff0dabf7cd8",
+        "android_client_info": {
+          "package_name": "com.example.serenique_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD0qzU9QHgeHL7NscE8-752d9ANSAFvgJs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:109376900105:android:9f79cab6d7d5e2e4bf7cd8",
+        "android_client_info": {
+          "package_name": "com.example.serenique_fresh_start"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD0qzU9QHgeHL7NscE8-752d9ANSAFvgJs"
         }
       ],
       "services": {
